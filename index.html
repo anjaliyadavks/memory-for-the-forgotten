@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Memory for the Forgotten</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #eef1f6 100%);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(rgba(31, 60, 136, 0.85), rgba(31, 60, 136, 0.9)),
+                url('https://images.unsplash.com/photo-1576765974257-b414b9ea0051?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1778&q=80') center/cover no-repeat;
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto 30px;
+    opacity: 0.95;
+}
+
+.hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* HORIZONTAL CONTAINER */
+.horizontal-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.horizontal-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+/* CARD BOX - HORIZONTAL STYLE */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border-top: 5px solid #1f3c88;
+    flex: 1;
+    min-width: 300px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card h2 {
+    color: #1f3c88;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.card h2 i {
+    background: #eef1f6;
+    padding: 10px;
+    border-radius: 10px;
+    color: #1f3c88;
+}
+
+.card p {
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.card li {
+    margin-bottom: 12px;
+    color: #555;
+    padding-left: 5px;
+    line-height: 1.6;
+}
+
+.card li i {
+    color: #1f3c88;
+    margin-right: 10px;
+}
+
+/* CONTACT CARD */
+.contact-card {
+    background: linear-gradient(135deg, #1f3c88 0%, #2a4a9c 100%);
+    color: white;
+    text-align: center;
+    border-top: 5px solid #ffb74d;
+}
+
+.contact-card h2 {
+    color: white;
+}
+
+.contact-card h2 i {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.contact-item i {
+    font-size: 1.4rem;
+    color: #ffb74d;
+}
+
+.contact-details {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.contact-details strong {
+    display: block;
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.contact-details p {
+    margin: 3px 0;
+    color: rgba(255, 255, 255, 0.95);
+    word-break: break-all;
+}
+
+.dual-contact {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.contact-person {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* FULL WIDTH CONTACT CARD */
+.full-width-card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* FOOTER */
+footer {
+    background: #1a1a2e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 5px 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.copyright {
+    font-size: 1rem;
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .horizontal-row {
+        flex-direction: column;
+    }
+    
+    .card {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1.2rem;
+    }
+    
+    .card {
+        padding: 25px 20px;
+    }
+    
+    .dual-contact {
+        flex-direction: column;
+    }
+    
+    .contact-person {
+        min-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO IMAGE SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Memory for the Forgotten</h1>
+        <p>A Multimodal AI System for Dementia Care</p>
+        <div class="hero-badge">
+            <i class="fas fa-brain"></i> AI-Powered Memory Assistance
+        </div>
+    </div>
+</section>
+
+<div class="horizontal-container">
+    <!-- FIRST ROW - Problem & Solution -->
+    <div class="horizontal-row">
+        <!-- PROBLEM STATEMENT -->
+        <div class="card">
+            <h2><i class="fas fa-exclamation-circle"></i> Problem Statement</h2>
+            <p>
+                Dementia patients often struggle with remembering familiar faces, relationships,
+                and everyday object locations. This cognitive decline leads to confusion, anxiety,
+                and increased dependency on caregivers.
+            </p>
+            <p style="margin-top: 15px;">
+                Current solutions are often inadequate, focusing only on reminders rather than
+                restoring the emotional connections and sense of identity that dementia slowly erodes.
+            </p>
+        </div>
+
+        <!-- OUR SOLUTION -->
+        <div class="card">
+            <h2><i class="fas fa-lightbulb"></i> Our Solution</h2>
+            <ul>
+                <li><i class="fas fa-user-circle"></i> <strong>Face-based identity recognition</strong> - Identifies family and friends in real-time</li>
+                <li><i class="fas fa-history"></i> <strong>Relationship and memory recall</strong> - Retrieves relevant memories and connections</li>
+                <li><i class="fas fa-volume-up"></i> <strong>Familiar voice playback</strong> - Plays loved ones' voices to trigger memories</li>
+                <li><i class="fas fa-search-location"></i> <strong>Object and location assistance</strong> - Helps find everyday items and navigate spaces</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SECOND ROW - Mission & Technologies -->
+    <div class="horizontal-row">
+        <!-- OUR MISSION -->
+        <div class="card">
+            <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+            <p>
+                To restore identity, emotional connection, and daily independence
+                for dementia patients using responsible and human-centered AI.
+            </p>
+            <p style="margin-top: 15px;">
+                We believe technology should serve humanity with compassion. Our system
+                is designed not to replace human caregivers, but to augment their efforts
+                and bring moments of clarity and joy to those living with dementia.
+            </p>
+        </div>
+
+        <!-- TECHNOLOGIES USED -->
+        <div class="card">
+            <h2><i class="fas fa-cogs"></i> Technologies Used</h2>
+            <ul>
+                <li><i class="fas fa-robot"></i> <strong>FaceNet</strong> – Face embeddings for recognition</li>
+                <li><i class="fas fa-eye"></i> <strong>MTCNN</strong> – Face detection in various conditions</li>
+                <li><i class="fas fa-database"></i> <strong>Qdrant</strong> – Vector database for memory storage</li>
+                <li><i class="fab fa-python"></i> <strong>Python & Docker</strong> – Backend infrastructure</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- THIRD ROW - Contact Card (Full Width) -->
+    <div class="horizontal-row">
+        <!-- CONTACT US -->
+        <div class="card contact-card full-width-card">
+            <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+            <div class="contact-info">
+                <!-- Team Members Section -->
+                <div class="contact-item">
+                    <i class="fas fa-users"></i>
+                    <div class="contact-details">
+                        <strong>Team Members</strong>
+                        <div class="dual-contact">
+                            <div class="contact-person">
+                                <p><strong>Swarnanjali Kondra</strong></p>
+                                <p><i class="fas fa-phone"></i> 8919540219</p>
+                                <p><i class="fas fa-envelope"></i> ksanjaliyadav@gmail.com</p>
+                            </div>
+                            <div class="contact-person">
+                                <p><strong>Krishna Koushik Padigala</strong></p>
+                                <p><i class="fas fa-phone"></i> +91 94900 44270</p>
+                                <p><i class="fas fa-envelope"></i> koushikpadigala2@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Institute Section -->
+                <div class="contact-item">
+                    <i class="fas fa-university"></i>
+                    <div class="contact-details">
+                        <strong>Institute</strong>
+                        <p>RGUKT RK Valley</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p><i class="fas fa-heart" style="color: #ff6b6b;"></i> Compassionate Technology for Better Lives</p>
+    <p>Memory for the Forgotten - Dementia Care AI System</p>
+    <p class="copyright">© 2026 | Memory for the Forgotten. All rights reserved.</p>
+</footer>
+
+<script>
+// Simple animation for card entrance
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+    });
+});
+</script>
+
+</body>
+</html>
